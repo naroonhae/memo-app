@@ -23,15 +23,25 @@ export default function Home() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingMemo, setEditingMemo] = useState<Memo | null>(null)
 
-  const handleCreateMemo = (formData: MemoFormData) => {
-    createMemo(formData)
-    setIsFormOpen(false)
+  const handleCreateMemo = async (formData: MemoFormData) => {
+    try {
+      await createMemo(formData)
+      setIsFormOpen(false)
+    } catch (error) {
+      console.error('Failed to create memo:', error)
+      // 에러 처리 - 사용자에게 알림 표시 가능
+    }
   }
 
-  const handleUpdateMemo = (formData: MemoFormData) => {
+  const handleUpdateMemo = async (formData: MemoFormData) => {
     if (editingMemo) {
-      updateMemo(editingMemo.id, formData)
-      setEditingMemo(null)
+      try {
+        await updateMemo(editingMemo.id, formData)
+        setEditingMemo(null)
+      } catch (error) {
+        console.error('Failed to update memo:', error)
+        // 에러 처리 - 사용자에게 알림 표시 가능
+      }
     }
   }
 

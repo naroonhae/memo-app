@@ -4,11 +4,11 @@
       "command": "npx",
       "args": [
         "-y",
-        "@supabase/mcp-server-supabase@0.4.5",
-        "--project-ref=<project-ref>"
+        "@supabase/mcp-server-supabase@latest",
+        "--project-ref=rhbxgkeucyhmnclydauo"
       ],
       "env": {
-        "SUPABASE_ACCESS_TOKEN": "<personal-access-token>"
+        "SUPABASE_ACCESS_TOKEN": "sbp_9248ed53ea248ddc15091f963b6826c9befc0d4c"
       }
     },
     "playwright-mcp": {
